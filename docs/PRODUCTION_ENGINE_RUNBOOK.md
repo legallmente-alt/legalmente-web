@@ -88,3 +88,8 @@ Para originales, el copy visible ahora tiene tres niveles: **materia como titula
 Antes de emitir `GENERATION_READY`, `PROVENANCE.officialLogoReference` debe identificar el archivo real aprobado y aparecer en `PROVENANCE.referenceAssets`; `officialLogoApprovedBy` identifica quién comprobó su procedencia. Si falta, el motor bloquea la generación. Ningún agente debe recrear el logo con balanzas, libros u otro emblema genérico. La revisión real exige además `NO_INVENTED_LOGO=PASS`, `NO_FLOATING_LOGO=PASS`, `NO_COMMERCIAL_ART=PASS` y todos los gates causales; la autoría del registro por sí sola no acredita la inspección de la imagen.
 
 No declarar `QA_CONFORME`, `APROBADA` ni `PUBLICADA` con un prompt o prueba simulada. Los errores de formato real 9:16, recorte 4:5, texto y marca deben comprobarse sobre los bytes y píxeles del archivo final. Esta corrección no autoriza merge, publicación ni despliegue.
+
+
+## Editorial intake: phrases, myths and procedural topics
+
+See [Editorial intake](EDITORIAL_INTAKE_2026_12_13.md) for controlled-test briefs, prior-production ledger checks and author attribution. This new intake does not replace the existing concept compiler or any approval gate.
