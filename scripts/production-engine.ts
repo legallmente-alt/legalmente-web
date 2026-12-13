@@ -1,3 +1,4 @@
+import { evaluateEditorialIntake, type Intake } from "../src/lib/production-runtime/editorial-intake";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { importMasterMemory, memoryMatches } from "../src/lib/production-runtime/memory";
@@ -17,7 +18,14 @@ async function save(path: string, value: unknown) {
 }
 
 async function main() {
-  if (command === "memory") {
+  if (command === "review-intake") {
+    const [inputPath, output] = args;
+    if (!inputPath || !output) throw new Error("review-intake <private-candidate.json> <private-brief.json>");
+    const result = evaluateEditorialIntake(await json(inputPath) as Intake);
+    await save(output, result);
+    console.log(JSON.stringify({ status: result.status, errors: result.errors, publicationAuthorized: false }));
+    if (result.status === "BLOCKED") process.exitCode = 2;
+  } else if (command === "memory") {
     const [source, output, fetchedAt] = args;
     if (!source || !output || !fetchedAt) throw new Error("memory <fresh-drive-export.md> <private-snapshot.json> <provider-fetch-ISO-time>");
     const snapshot = importMasterMemory(await readFile(source, "utf8"), fetchedAt);
@@ -66,6 +74,6 @@ async function main() {
     await save(output, { ...result, technicalErrors: errors, publicationAuthorized: false });
     console.log(JSON.stringify({ status: result.STATE, errors, publicationAuthorized: false }));
     if (result.STATE !== "READY_FOR_HUMAN_VISUAL_REVIEW") process.exitCode = 2;
-  } else throw new Error("Commands: memory, check-topic, prepare, inspect, review. See docs/PRODUCTION_ENGINE_RUNBOOK.md.");
+  } else throw new Error("Commands: review-intake, memory, check-topic, prepare, inspect, review. See docs/PRODUCTION_ENGINE_RUNBOOK.md.");
 }
 main().catch((error) => { console.error(String(error)); process.exitCode = 1; });
